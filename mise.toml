@@ -1,0 +1,38 @@
+[tools]
+python = "3.14.4"
+uv = "latest"
+
+[tasks.gen]
+description = "Generate a solution"
+quiet = true
+usage = """
+  arg "<file>"
+  flag "-c --copy" help="Copy output to clipboard"
+"""
+run = """
+if [ "${usage_copy}" = "true" ]; then
+  uv run "$usage_file" | pbcopy
+else
+  uv run "$usage_file"
+fi
+"""
+
+[tasks.diagram]
+description = "Generate a state diagram"
+quiet = true
+usage = """
+  arg "<file>"
+  flag "-c --copy" help="Copy output to clipboard"
+"""
+run = """
+if [ "${usage_copy}" = "true" ]; then
+  uv run -m logic_mill.diagram "$usage_file" | pbcopy
+else
+  uv run -m logic_mill.diagram "$usage_file"
+fi
+"""
+
+[tasks.watch]
+description = "Watch and re-run tests for a solution"
+usage = 'arg "<file>"'
+run = 'uv run ptw $usage_file'

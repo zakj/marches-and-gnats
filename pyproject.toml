@@ -1,0 +1,17 @@
+[project]
+name = "logic-mill"
+version = "0.1.0"
+description = "Turing machine compiler for mng.quest puzzles"
+requires-python = ">=3.14"
+dependencies = []
+
+[dependency-groups]
+dev = ["pytest", "pytest-watch"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.pytest.ini_options]
+testpaths = ["solutions"]
+python_files = ["q*.py"]
